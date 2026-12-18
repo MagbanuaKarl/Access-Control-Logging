@@ -1,9 +1,25 @@
 # Access Control Event Retrieval Service
 
+[![CI](https://github.com/MagbanuaKarl/Access-Control-Logging/actions/workflows/ci.yml/badge.svg)](https://github.com/MagbanuaKarl/Access-Control-Logging/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![PHP 8+](https://img.shields.io/badge/PHP-8%2B-777BB4?logo=php&logoColor=white)
+
 A production‑ready **PHP OOP service** for retrieving access control logs from **Hikvision biometric devices**, storing them safely in MySQL, and resuming reliably after failures.
 
 This project is designed for **cron execution**, **high reliability**, and **enterprise maintainability** — **without Composer or vendor autoloading**.
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## ✨ Features
@@ -17,6 +33,18 @@ This project is designed for **cron execution**, **high reliability**, and **ent
 * ⏱️ Execution timeout protection
 * ❌ Duplicate & invalid event filtering
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 📁 Project Structure
@@ -44,6 +72,18 @@ This project is designed for **cron execution**, **high reliability**, and **ent
 │   └── fetch_events.php
 ```
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## ⚙️ Requirements
@@ -56,6 +96,18 @@ This project is designed for **cron execution**, **high reliability**, and **ent
   * `curl`
 * Network access to Hikvision devices
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🛠️ Installation
@@ -84,6 +136,18 @@ return [
 ];
 ```
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🗄️ Required Database Tables
@@ -136,6 +200,18 @@ CREATE TABLE `access_control_retrieval_state` (
 
 ```
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## ▶️ Running the Script
@@ -154,6 +230,18 @@ php scripts/fetch_events.php
 
 Each device runs **in parallel** as a separate PHP process.
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🔁 Pagination Handling (How It Works)
@@ -170,6 +258,18 @@ This guarantees:
 * ❌ No missed events
 * ✅ Safe resume after crash or timeout
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🧪 Unit Testing Example (No PHPUnit)
@@ -189,6 +289,18 @@ class FakeAccessLogRepository implements AccessLogRepositoryInterface
 
 This allows full logic testing **without database access**.
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🚀 Parallel Processing Strategy
@@ -203,6 +315,18 @@ Benefits:
 * One slow/offline device does NOT block others
 * Linear scaling with number of devices
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🔒 Built‑In Safeguards
@@ -213,6 +337,18 @@ Benefits:
 * 🚫 Invalid employee/card filtering
 * 🔁 Resume from last successful event
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 🔮 Extending the System
@@ -227,6 +363,18 @@ You can easily add:
 
 The architecture is designed for **growth without refactor**.
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## 👤 Author
@@ -235,6 +383,18 @@ The architecture is designed for **growth without refactor**.
 Designed for enterprise biometric systems
 Built with maintainability, safety, and performance in mind
 
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Trigger["Scheduled CLI Script"] --> Service["Access Control Retrieval Service"]
+    Service -->|"ISAPI / HTTP Polling"| Device["Hikvision Biometric Devices"]
+    Service --> Repo["MySQL Repositories (PDO)"]
+    Repo --> DB[("MySQL Event Log Store")]
+    Service --> State["Checkpoint / Resume State"]
+    State -.->|"Fault-Tolerant Recovery"| Service
+```
 ---
 
 ## ✅ Status
